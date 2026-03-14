@@ -1,0 +1,285 @@
+# Canopy Configuration Example
+# See: docs/config/README-CONFIG.md for setup guide
+# See: docs/config/GRAPH-GUIDE.md for graph documentation
+
+# =============================================================================
+# PROJECT CONFIGURATION
+# =============================================================================
+# Project metadata
+
+project:
+  name: my-project
+  description: Project documentation with Canopy
+  version: 1.0.0
+
+# =============================================================================
+# STORAGE CONFIGURATION
+# =============================================================================
+# Where notes and graph are stored
+
+storage:
+  # Notes directory (relative to project root)
+  notesDir: .canopy/notes
+
+  # Graph directory
+  graphDir: .canopy/graph
+
+  # Index directory (for search)
+  indexDir: .canopy/index
+
+  # Backup directory
+  backupDir: .canopy/backups
+
+# =============================================================================
+# NOTE CONFIGURATION
+# =============================================================================
+# Default settings for notes
+
+notes:
+  # Default category for new notes
+  defaultCategory: notes
+
+  # Default tags for new notes
+  defaultTags: []
+
+  # Enable auto-timestamping
+  autoTimestamp: true
+
+  # Enable permalinks
+  autoPermalink: true
+
+  # Permalink pattern
+  permalinkPattern: "{{title | slugify}}"
+
+# =============================================================================
+# CATEGORIES
+# =============================================================================
+# Note categories configuration
+
+categories:
+  # Available categories
+  available:
+    - decisions
+    - patterns
+    - meetings
+    - notes
+    - tasks
+    - docs
+
+  # Default category
+  default: notes
+
+  # Category-specific settings
+  settings:
+    decisions:
+      requireRelated: false
+      autoExport: true
+    patterns:
+      requireRelated: true
+      autoExport: false
+    meetings:
+      requireRelated: false
+      autoExport: true
+
+# =============================================================================
+# GRAPH CONFIGURATION
+# =============================================================================
+# Knowledge graph settings
+
+graph:
+  # Enable graph features
+  enabled: true
+
+  # Auto-rebuild graph on changes
+  autoRebuild: true
+
+  # Export formats
+  exportFormats:
+    - json
+    - mermaid
+
+  # Relationship types
+  relationshipTypes:
+    - supports
+    - depends_on
+    - references
+    - implements
+    - extends
+    - related_to
+    - blocks
+    - blocked_by
+    - parent_of
+    - child_of
+    - has_task
+    - documented_in
+    - serves
+    - leads_to
+
+  # Graph analysis
+  analysis:
+    enabled: true
+    findHubs: true
+    findIsolated: true
+    findCycles: true
+
+# =============================================================================
+# SEARCH CONFIGURATION
+# =============================================================================
+# Search and indexing
+
+search:
+  # Enable full-text search
+  fullText: true
+
+  # Enable semantic search
+  semantic: true
+
+  # Enable tag search
+  tags: true
+
+  # Enable category search
+  categories: true
+
+  # Index settings
+  index:
+    autoRebuild: true
+    rebuildOnSave: true
+
+# =============================================================================
+# SESSION CONFIGURATION
+# =============================================================================
+# Context and session management
+
+sessions:
+  # Enable sessions
+  enabled: true
+
+  # Session directory
+  dir: .canopy/sessions
+
+  # Auto-save sessions
+  autoSave: true
+
+  # Session timeout (minutes)
+  timeout: 60
+
+  # Max sessions to keep
+  maxSessions: 100
+
+# =============================================================================
+# BACKUP CONFIGURATION
+# =============================================================================
+# Backup and restore
+
+backup:
+  # Enable backups
+  enabled: true
+
+  # Backup directory
+  dir: .canopy/backups
+
+  # Auto-backup
+  autoBackup: true
+
+  # Backup interval (hours)
+  interval: 24
+
+  # Keep last N backups
+  keepLast: 7
+
+# =============================================================================
+# INTEGRATION: OVERSTORY
+# =============================================================================
+# Overstory integration
+
+overstory:
+  # Enable integration
+  enabled: true
+
+  # Sync decisions to Overstory
+  syncDecisions: true
+
+  # Sync agents to Overstory
+  syncAgents: true
+
+  # Agent mapping
+  agentMapping:
+    builder: notes/builder-guide.md
+    reviewer: notes/review-checklist.md
+    scout: notes/scout-guide.md
+    lead: notes/lead-guide.md
+
+# =============================================================================
+# INTEGRATION: MULCH
+# =============================================================================
+# Mulch expertise tracking
+
+mulch:
+  # Enable integration
+  enabled: true
+
+  # Export path for expertise
+  exportPath: .mulch/records/canopy.json
+
+  # Import path for decisions
+  importPath: .mulch/records/decisions.json
+
+  # Sync domains
+  syncDomains:
+    - database
+    - api-design
+    - security
+
+# =============================================================================
+# INTEGRATION: SAPLING
+# =============================================================================
+# Sapling context
+
+sapling:
+  # Enable integration
+  enabled: true
+
+  # Context path
+  contextPath: .canopy/context/
+
+  # Auto-save context
+  autoSaveContext: true
+
+# =============================================================================
+# EXPORT CONFIGURATION
+# =============================================================================
+# Export settings
+
+export:
+  # Default export format
+  defaultFormat: markdown
+
+  # Export directory
+  dir: .canopy/exports
+
+  # Include metadata
+  includeMetadata: true
+
+  # Include frontmatter
+  includeFrontmatter: true
+
+# =============================================================================
+# USAGE EXAMPLES
+# =============================================================================
+#
+# Initialize Canopy:
+#   canopy init
+#
+# Create note:
+#   canopy note create "Architecture Decision" --directory decisions
+#
+# Link notes:
+#   canopy link "repository-pattern" --to "architecture-decision" --type "implements"
+#
+# Export graph:
+#   canopy graph export --format mermaid
+#
+# Search notes:
+#   canopy search "database patterns"
+#
+# =============================================================================
